@@ -129,6 +129,40 @@
   </style>
   <link rel="stylesheet" href="refuge-nuit.css">
   <script defer src="refuge-nuit.js"></script>
+  <style>
+    /* Retour au tableau de bord : uniquement dans le livret intégré. */
+    .refuge-home .refuge-ha-return[hidden] { display: none !important; }
+    .refuge-home .refuge-ha-return {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      min-height: 65px;
+      margin: 13px 0 0;
+      padding: 14px 20px;
+      border: 1px solid #d2b778;
+      border-radius: 19px;
+      background: linear-gradient(140deg, #64502bdb, #172534ed 82%);
+      box-shadow: var(--shadow);
+      color: #ffebba;
+      font-size: clamp(16px, 2vw, 20px);
+      font-weight: 650;
+      line-height: 1.35;
+      text-align: center;
+      text-decoration: none;
+      transition: border-color .18s ease, box-shadow .18s ease;
+    }
+    .refuge-home .refuge-ha-return:hover,
+    .refuge-home .refuge-ha-return:focus-visible {
+      border-color: #ffebba;
+      box-shadow: 0 0 17px #e6ce8340, var(--shadow);
+    }
+    .refuge-ha-return .return-arrow {
+      font-size: 24px;
+      line-height: 1;
+    }
+  </style>
 </head>
 
 <body class="refuge-home">
@@ -423,6 +457,11 @@
     <button class="back" onclick="hideSection()" data-key="back">← Retour</button>
   </div>
 
+  <a id="refuge-ha-return" class="refuge-ha-return" target="_top" hidden>
+    <span class="return-arrow" aria-hidden="true">←</span>
+    <span id="refuge-ha-return-label">Retour à l’espace voyageurs</span>
+  </a>
+
 </div>
 
 
@@ -634,6 +673,70 @@ if (savedLanguage) {
 
 }
 
+</script>
+
+<script>
+/* Le mode tablette est explicite (?ha=fr/en/de/nl) et ne s'applique
+   qu'à l'intérieur du cadre Home Assistant. Aucun changement pour les QR codes. */
+(() => {
+  if (window.self === window.top) return;
+
+  const routes = {
+    fr: 'accueil',
+    en: 'accueil-en',
+    de: 'accueil-de',
+    nl: 'accueil-nl'
+  };
+  const labels = {
+    fr: 'Retour à l’espace voyageurs',
+    en: 'Back to guest dashboard',
+    de: 'Zurück zur Gästeübersicht',
+    nl: 'Terug naar het gastenoverzicht'
+  };
+  const key = 'refuge.ha.context.v1';
+  const fallbackOrigin = 'http://refuge-etoiles.local:8123';
+  const supported = lang => Object.prototype.hasOwnProperty.call(routes, lang);
+  const externalOrigin = value => {
+    try {
+      const url = new URL(value);
+      if ((url.protocol === 'http:' || url.protocol === 'https:') &&
+          url.origin !== window.location.origin) return url.origin;
+    } catch (_) {}
+    return null;
+  };
+
+  const requested = new URLSearchParams(window.location.search).get('ha');
+  let context = null;
+  if (supported(requested)) {
+    context = {
+      language: requested,
+      origin: externalOrigin(document.referrer) || fallbackOrigin
+    };
+    try { sessionStorage.setItem(key, JSON.stringify(context)); } catch (_) {}
+    // À l'ouverture depuis un onglet HA, le livret adopte cette langue.
+    if (typeof changeLanguage === 'function') {
+      try { changeLanguage(requested); } catch (_) {}
+    }
+  } else {
+    // De retour d'une rubrique, conserver le contexte du même cadre.
+    try { context = JSON.parse(sessionStorage.getItem(key) || 'null'); } catch (_) {}
+  }
+  if (!context || !supported(context.language)) return;
+
+  const origin = externalOrigin(context.origin) || fallbackOrigin;
+  const link = document.getElementById('refuge-ha-return');
+  const label = document.getElementById('refuge-ha-return-label');
+  const updateLabel = () => {
+    const language = document.documentElement.lang;
+    label.textContent = supported(language) ? labels[language] : labels[context.language];
+  };
+  // Le lien revient à l'onglet HA d'origine ; le libellé suit la langue du livret.
+  link.href = origin + '/refuge-voyageurs/' + routes[context.language];
+  updateLabel();
+  document.querySelectorAll('[data-refuge-lang]').forEach(button =>
+    button.addEventListener('click', updateLabel));
+  link.hidden = false;
+})();
 </script>
 
 </body>
