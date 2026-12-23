@@ -1,3 +1,8 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sorties & bonnes adresses - Le Refuge des Étoiles</title>
 
 <style>
@@ -117,6 +122,8 @@ footer {
 }
 
 </style>
+  <link rel="stylesheet" href="refuge-nuit.css">
+  <script defer src="refuge-nuit.js"></script>
 </head>
 
 <body>
@@ -130,10 +137,10 @@ Découvrez quelques idées de sorties, visites et bonnes adresses autour du Refu
 </p>
 
 <div class="language-selector">
-  <button onclick="changeLanguage('fr')">🇫🇷</button>
-  <button onclick="changeLanguage('en')">🇬🇧</button>
-  <button onclick="changeLanguage('de')">🇩🇪</button>
-  <button onclick="changeLanguage('nl')">🇳🇱</button>
+  <button type="button" data-refuge-lang="fr" aria-label="Français" aria-pressed="false" onclick="changeLanguage('fr')"><span class="refuge-flag flag-fr" aria-hidden="true"></span><span>Français</span></button>
+  <button type="button" data-refuge-lang="en" aria-label="English" aria-pressed="false" onclick="changeLanguage('en')"><span class="refuge-flag flag-en" aria-hidden="true"></span><span>English</span></button>
+  <button type="button" data-refuge-lang="de" aria-label="Deutsch" aria-pressed="false" onclick="changeLanguage('de')"><span class="refuge-flag flag-de" aria-hidden="true"></span><span>Deutsch</span></button>
+  <button type="button" data-refuge-lang="nl" aria-label="Nederlands" aria-pressed="false" onclick="changeLanguage('nl')"><span class="refuge-flag flag-nl" aria-hidden="true"></span><span>Nederlands</span></button>
 </div>
 
 </header>

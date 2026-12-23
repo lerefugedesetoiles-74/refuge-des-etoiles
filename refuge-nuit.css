@@ -1,0 +1,285 @@
+/* Le Refuge des Étoiles — thème commun du livret d'accueil */
+@font-face {
+  font-family: "Refuge Caveat";
+  src: url("refuge-caveat.ttf") format("truetype");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400;
+}
+:root {
+  color-scheme: dark;
+  --gold: #f2d89a;
+  --gold-light: #ffebba;
+  --text: #f5f5f5;
+  --muted: #d3dae3;
+  --edge: #748da7;
+  --glass: linear-gradient(135deg, rgba(42,59,80,.92), rgba(11,22,34,.94));
+  --shadow: 0 7px 22px #0005, inset 0 0 14px #c7d9f513;
+}
+* { box-sizing: border-box; }
+html { background: #0c1622; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, #08111e57 0%, #09121c98 100%),
+              url("refuge-nuit.png") center center / cover no-repeat;
+  pointer-events: none;
+}
+header {
+  background: linear-gradient(180deg, #08111ecf, #08111e40 85%, transparent);
+  padding: 28px 20px 10px;
+  color: var(--text);
+  text-align: center;
+}
+header h1 {
+  font-size: clamp(26px, 4vw, 36px);
+  letter-spacing: -.025em;
+  color: var(--gold-light);
+  text-shadow: 0 2px 14px #eab75755, 0 2px 4px #000;
+  line-height: 1.25;
+}
+header p {
+  color: var(--muted);
+  font-size: 16px;
+  margin: 8px auto 0;
+}
+h2, h3, .card h2, .intro h2, .category h2, .section h2,
+.item-info h2, .appliance-info h2, .place-card h2, .modal-content h2 {
+  color: var(--gold-light);
+  line-height: 1.25;
+}
+a { color: #b6dcff; }
+button { font-family: inherit; }
+a, button { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, a:focus-visible {
+  outline: 3px solid #fff3c8;
+  outline-offset: 3px;
+}
+.language-selector {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px auto 0;
+  max-width: 680px;
+}
+.language-selector button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: 0 1 auto;
+  min-height: 44px;
+  margin: 0;
+  padding: 8px 14px;
+  border: 1px solid #8093a8b0;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #233749e3, #112032f0);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 3px 12px #0003;
+}
+.language-selector button:hover,
+.language-selector button[aria-pressed="true"] {
+  border-color: #efcf83;
+  color: var(--gold-light);
+  background: linear-gradient(145deg, #5a492bda, #1d2732f0);
+  box-shadow: 0 0 12px #f4d68c35;
+}
+.refuge-flag {
+  display: inline-block;
+  flex: none;
+  width: 25px;
+  height: 17px;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px #ffffff38;
+}
+.flag-fr { background: linear-gradient(90deg, #002395 33.333%, #fff 33.333% 66.667%, #ed2939 66.667%); }
+.flag-de { background: linear-gradient(#111 33.333%, #dd0000 33.333% 66.667%, #ffce00 66.667%); }
+.flag-nl { background: linear-gradient(#ae1c28 33.333%, white 33.333% 66.667%, #21468b 66.667%); }
+.flag-en {
+  background:
+    linear-gradient(90deg, transparent 41%, #c8102e 41% 59%, transparent 59%),
+    linear-gradient(transparent 37%, #c8102e 37% 63%, transparent 63%),
+    linear-gradient(90deg, transparent 35%, white 35% 65%, transparent 65%),
+    linear-gradient(transparent 30%, white 30% 70%, transparent 70%),
+    linear-gradient(33deg, transparent 44%, #c8102e 44% 49%, white 49% 56%, transparent 56%),
+    linear-gradient(-33deg, transparent 44%, #c8102e 44% 49%, white 49% 56%, transparent 56%),
+    #012169;
+}
+.container { width: 100%; max-width: 900px; margin: auto; padding: 18px 22px; }
+.card, .intro, .item, .appliance, .place-card, .category, .poster, .welcome, .section {
+  background: var(--glass);
+  color: var(--text);
+  border: 1px solid var(--edge);
+  border-radius: 19px;
+  box-shadow: var(--shadow);
+}
+.card p, .intro p, .item p, .appliance p, .description, .category p, .instructions {
+  color: var(--text);
+}
+.reference, .subtitle, .travel, footer { color: var(--muted); }
+footer { padding: 20px 16px 27px; text-shadow: 0 1px 5px #000; }
+.item-header:hover, .appliance-header:hover { background: #b2d8ff14; }
+.arrow { color: var(--gold); }
+.item-header .icon, .appliance-header .icon, .place-icon {
+  background: #9ebcda1f;
+  box-shadow: inset 0 0 0 1px #b1c8e039;
+}
+.item-header .icon, .appliance-header .icon { flex-shrink: 0; }
+.category:hover, .menu button:hover, .category:focus-visible { border-color: var(--gold); box-shadow: 0 0 17px #e6ce8340, var(--shadow); }
+.home-button, .button, .back-button, .back, .detail-button, .map-button,
+.website-button, .action-button, .order-button, .close-button, .filter-button {
+  background: linear-gradient(135deg, #5b4926, #26303a);
+  border: 1px solid #e6c77e;
+  color: var(--gold-light);
+  font-weight: 650;
+  min-height: 42px;
+  text-decoration: none;
+  text-align: center;
+  box-shadow: 0 3px 12px #0005;
+}
+.home-button:hover, .button:hover, .back-button:hover, .back:hover,
+.detail-button:hover, .map-button:hover, .website-button:hover,
+.action-button:hover, .order-button:hover, .close-button:hover, .filter-button:hover {
+  filter: brightness(1.18);
+}
+.filter-button { border-color: #91a6b8; background: #243648; color: var(--text); }
+.filter-button.active { border-color: #efcf83; background: #594728; color: var(--gold-light); }
+.warning, .important, .household, .reminder, .gas-warning, .notice {
+  background: linear-gradient(135deg, #58401ff2, #202936f5);
+  color: #fff3db;
+  border-left: 5px solid #e5b95e;
+}
+.emergency, .safety, .problem {
+  background: linear-gradient(135deg, #692b32f0, #241f2af5);
+  color: #fff1ef;
+  border-left: 5px solid #f18e92;
+}
+.info, .info-box, .location {
+  background: linear-gradient(135deg, #244760f2, #172b3bf5);
+  color: #ecf7ff;
+  border-left: 5px solid #7bbbe3;
+}
+.recycling, .respect-box, .baby-box, .tip, .season {
+  background: linear-gradient(135deg, #245241f0, #142d34f5);
+  color: #e9fff2;
+  border-left: 5px solid #82c9a4;
+}
+.baby-box strong, .info-box strong, .respect-box strong { color: var(--gold-light); }
+.pack {
+  background: linear-gradient(145deg, #504027, #172430);
+  color: var(--text);
+  border: 1px solid #d5b875;
+}
+.pack-title, .price { color: var(--gold-light); }
+.modal-content {
+  color: var(--text);
+  background: #152534;
+  border: 1px solid #c9aa67;
+  box-shadow: var(--shadow);
+  max-width: calc(100vw - 32px);
+}
+.emergency-button {
+  background: #351f2a;
+  border: 1px solid #e48d91;
+  color: #fff1f1;
+}
+.emergency-button strong { color: #ffbdbd; }
+.airbnb-button { background: #b92246; border: 1px solid #fc829b; color: #fff; }
+.phone { color: var(--gold-light); }
+#documentViewer, .poster img, .pool-image, iframe { max-width: 100%; background: #fff; }
+img { max-width: 100%; }
+.refuge-home header { padding: 20px 20px 7px; }
+.refuge-home .site-logo {
+  width: 86px;
+  height: 86px;
+  object-fit: contain;
+  max-width: 100%;
+  padding: 5px;
+  border: 1px solid #f3d9a1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #f1e2bb, #c2ab7b);
+  margin: 0 auto 2px;
+  box-shadow: 0 0 24px #e9c88530, 0 4px 12px #0005;
+}
+.refuge-home header .refuge-brand {
+  font-family: "Refuge Caveat", "Segoe Script", "Lucida Handwriting", Georgia, cursive;
+  font-weight: 400;
+  font-size: clamp(36px, 5vw, 58px);
+  color: #ffebba;
+  text-shadow: 0 0 18px #f4cf8390, 0 2px 7px #000;
+  letter-spacing: .005em;
+  line-height: 1.05;
+  margin: 4px 0;
+}
+.refuge-home header p { font-size: clamp(15px, 2vw, 18px); font-weight: 500; color: #f7e6bd; margin: 6px auto 0; }
+.refuge-home .container { max-width: 1060px; padding: 13px 22px 4px; }
+.refuge-home .welcome {
+  background: linear-gradient(140deg, #64502bdb, #172534ed 82%);
+  border-color: #d2b778;
+  text-align: center;
+  padding: 15px 26px;
+  margin-bottom: 13px;
+}
+.refuge-home .welcome h2 { font-size: 24px; margin: 0 0 5px; }
+.refuge-home .welcome p { max-width: 760px; margin: 0 auto; color: #fff8e9; }
+.refuge-home .menu { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.refuge-home .menu button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 102px;
+  min-width: 0;
+  padding: 11px 9px;
+  background: linear-gradient(145deg, #34465ce8, #101c2cec 80%);
+  color: #f6f7fa;
+  border: 1px solid #829bb6;
+  border-radius: 17px;
+  box-shadow: var(--shadow);
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.3;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.refuge-home .menu button:hover { transform: translateY(-2px); border-color: var(--gold); }
+.refuge-home .menu .icon { font-size: 30px; line-height: 1; margin: 0 0 9px; }
+.refuge-home .menu button span[data-key] { overflow-wrap: anywhere; }
+.refuge-home footer { padding: 17px 16px 18px; font-size: 13px; }
+@media (max-width: 680px) {
+  body::before { background-position: 34% center; }
+  header { padding: 22px 14px 9px; }
+  .container, .refuge-home .container { padding: 12px 12px; }
+  .refuge-home .menu { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .refuge-home .menu button { min-height: 96px; }
+  .refuge-home .welcome { padding: 14px; }
+  .refuge-home .site-logo { width: 76px; height: 76px; }
+  .pack-container { grid-template-columns: 1fr; }
+}
+@media (max-width: 460px) {
+  .language-selector { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 325px; gap: 7px; }
+  .language-selector button { padding: 8px 5px; font-size: 13px; }
+  .card, .intro { padding: 16px; }
+  .item-info, .appliance-info, .place-info { min-width: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0s !important; }
+  .menu button:hover, .category:hover { transform: none !important; }
+}
